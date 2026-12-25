@@ -1,10 +1,12 @@
+
 name: YoujinMahjongAI
+
 options:
   bundleIdPrefix: com.example
   deploymentTarget:
     iOS: "17.0"
   createIntermediateGroups: true
-  groupSortPosition: top
+
 settings:
   base:
     SWIFT_VERSION: "5.0"
@@ -33,31 +35,25 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.youjinmahjongai
         PRODUCT_NAME: YoujinMahjongAI
         INFOPLIST_KEY_CFBundleDisplayName: "游金麻将AI"
-        INFOPLIST_KEY_UIUserInterfaceStyle: Automatic
         CODE_SIGN_ENTITLEMENTS: App/YoujinMahjongAI.entitlements
-        SWIFT_EMIT_LOC_STRINGS: true
-        ENABLE_PREVIEWS: true
     info:
-      path: App/Info.plist
+      properties:
+        UILaunchScreen: {}
 
- YoujinBroadcastExtension:
-  type: app-extension
-  platform: iOS
-  sources:
-    - path: BroadcastExtension
-    - path: Shared
-  settings:
-    base:
-      PRODUCT_BUNDLE_IDENTIFIER: com.example.youjinmahjongai.broadcast
-      PRODUCT_NAME: YoujinBroadcastExtension
-      SKIP_INSTALL: true
-      APPLICATION_EXTENSION_API_ONLY: true
-      GENERATE_INFOPLIST_FILE: false
-      INFOPLIST_FILE: BroadcastExtension/Info.plist
-      CODE_SIGN_ENTITLEMENTS: BroadcastExtension/YoujinBroadcastExtension.entitlements
-        APP_GROUP_IDENTIFIER: group.com.example.youjinmahjongai
-    info:
-      path: BroadcastExtension/Info.plist
+  YoujinBroadcastExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: BroadcastExtension
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.youjinmahjongai.broadcast
+        PRODUCT_NAME: YoujinBroadcastExtension
+        SKIP_INSTALL: true
+        GENERATE_INFOPLIST_FILE: false
+        INFOPLIST_FILE: BroadcastExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: BroadcastExtension/YoujinBroadcastExtension.entitlements
 
   YoujinMahjongAITests:
     type: bundle.unit-test
@@ -82,8 +78,6 @@ schemes:
         YoujinMahjongAI: all
         YoujinBroadcastExtension: all
         YoujinMahjongAITests: [test]
-    run:
-      config: Debug
     test:
       config: Debug
       targets:
