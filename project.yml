@@ -40,19 +40,21 @@ targets:
     info:
       path: App/Info.plist
 
-  YoujinBroadcastExtension:
-    type: app-extension
-    platform: iOS
-    sources:
-      - path: BroadcastExtension
-      - path: Shared
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.youjinmahjongai.broadcast
-        PRODUCT_NAME: YoujinBroadcastExtension
-        SKIP_INSTALL: true
-        APPLICATION_EXTENSION_API_ONLY: true
-        CODE_SIGN_ENTITLEMENTS: BroadcastExtension/YoujinBroadcastExtension.entitlements
+ YoujinBroadcastExtension:
+  type: app-extension
+  platform: iOS
+  sources:
+    - path: BroadcastExtension
+    - path: Shared
+  settings:
+    base:
+      PRODUCT_BUNDLE_IDENTIFIER: com.example.youjinmahjongai.broadcast
+      PRODUCT_NAME: YoujinBroadcastExtension
+      SKIP_INSTALL: true
+      APPLICATION_EXTENSION_API_ONLY: true
+      GENERATE_INFOPLIST_FILE: false
+      INFOPLIST_FILE: BroadcastExtension/Info.plist
+      CODE_SIGN_ENTITLEMENTS: BroadcastExtension/YoujinBroadcastExtension.entitlements
         APP_GROUP_IDENTIFIER: group.com.example.youjinmahjongai
     info:
       path: BroadcastExtension/Info.plist
